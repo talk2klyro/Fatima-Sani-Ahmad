@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fatima Sani Ahmad — CHEW Portfolio</title>
+<meta name="description" content="Portfolio site for Fatima Sani Ahmad — Community Health Extension Worker (RCHP)." />
+<style>
+  :root{
+    --bg:#0b1020;
+    --card:#111832;
+    --ink:#ecf0ff;
+    --muted:#a7b0d9;
+    --brand:#6ee7ff;
+    --accent:#baffc9;
+    --pill:#1b2447;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --radius: 20px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    color:var(--ink);
+    background: radial-gradient(1200px 800px at 80% -10%, #1b2450 0%, transparent 60%),
+                radial-gradient(900px 900px at -10% 110%, #0c6 0%, transparent 60%),
+                linear-gradient(180deg, #050816 0%, #0a0f22 100%);
+    overflow-x:hidden;
+  }
+  .container{
+    width:min(1100px, 92vw);
+    margin: 40px auto 80px;
+  }
+  header{
+    display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .avatar-wrap{
+    position:relative; width:120px; height:120px; flex:0 0 120px;
+  }
+  /* Breathing halo */
+  .halo{
+    position:absolute; inset:-12px; border-radius:50%;
+    background: radial-gradient(circle, rgba(110,231,255,.45), rgba(110,231,255,0) 70%);
+    filter: blur(12px);
+    animation: breathe 4.5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes breathe{
+    0%,100%{ transform: scale(1); opacity:.8 }
+    50%{ transform: scale(1.15); opacity:.4 }
+  }
+  .avatar{
+    width:100%; height:100%; border-radius:50%; overflow:hidden; border:2px solid rgba(255,255,255,.2);
+    background: radial-gradient(circle at 30% 30%, #2e3c78, #182047 60%, #101633);
+    box-shadow: var(--shadow);
+    display:grid; place-items:center;
+  }
+  /* Simple embedded SVG avatar */
+  .avatar svg{ width:85%; height:85% }
+  h1{
+    margin:0; font-size: clamp(28px, 4vw, 40px);
+    line-height:1.2;
+    letter-spacing:.3px;
+  }
+  .tagline{ color:var(--muted); margin-top:6px }
+  .pills{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px }
+  .pill{
+    background: var(--pill);
+    color:#cbd5ff;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:999px;
+    padding:6px 12px; font-size:13px;
+  }
+  .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
+  .btn{
+    appearance:none; border:none; cursor:pointer; text-decoration:none;
+    background:linear-gradient(180deg, #78f, #56c);
+    color:white; padding:10px 14px; border-radius:12px; box-shadow: var(--shadow);
+    font-weight:700; letter-spacing:.2px;
+  }
+  .btn.ghost{
+    background:transparent; border:1px solid rgba(255,255,255,.2); color:#e6e9ff;
+  }
+  main{
+    display:grid; gap:18px;
+    grid-template-columns: 1fr;
+  }
+  section.card{
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius);
+    padding:22px clamp(16px, 2.5vw, 28px);
+    box-shadow: var(--shadow);
+  }
+  section.card h2{
+    margin:0 0 8px; font-size: clamp(18px, 2.3vw, 22px);
+  }
+  .grid{
+    display:grid; gap:14px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .item{
+    padding:14px; border-radius:14px; background: rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .meta{ color:var(--muted); font-size:13px }
+  .footer{
+    margin-top:26px; color:#9fb3ff; font-size:13px; text-align:center;
+  }
+  .badge{ font-weight:700; color:var(--accent) }
+  .sr{ position:absolute; left:-10000px; }
+  /* Print */
+  @media print{
+    body{ background:white; color:black }
+    section.card{ box-shadow:none; border:1px solid #ddd; background:white }
+    .btn, .actions, .halo{ display:none !important }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar-wrap">
+        <div class="halo"></div>
+        <div class="avatar" aria-hidden="true">
+          <!-- Minimal SVG avatar -->
+          <svg viewBox="0 0 100 100" role="img" aria-label="Avatar">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#9ae6ff" />
+                <stop offset="1" stop-color="#7aa0ff" />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="url(#g)" opacity=".15"/>
+            <circle cx="50" cy="40" r="16" fill="#dbeafe"/>
+            <rect x="22" y="58" width="56" height="30" rx="15" fill="#c7d2fe"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h1>Fatima Sani Ahmad <span class="badge">RCHP</span></h1>
+        <div class="tagline">Community Health Extension Worker — Alma'arif College of Nursing Midwifery & Health Sciences</div>
+        <div class="pills">
+          <span class="pill">CHEW</span>
+          <span class="pill">Maternal & Child Health</span>
+          <span class="pill">Health Education</span>
+          <span class="pill">Community Outreach</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/2349131635788" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" href="mailto:fatima.sani.ahmad@example.com">Email</a>
+          <a class="btn ghost" href="#portfolio">View Portfolio</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Profile & Bio</h2>
+        <p><strong>Short Bio:</strong> I’m a compassionate Community Health Extension Worker dedicated to preventive care and family-centered health education. I’m particularly passionate about maternal, newborn, and child health, and I enjoy translating evidence into practical interventions for underserved communities.</p>
+        <p><strong>Career Goals:</strong> In the next 3–5 years, I aim to lead primary healthcare outreach programs focused on immunization and nutrition, pursue specialized training in reproductive, maternal, newborn & child health (RMNCH), and help digitize community health data for faster, safer follow-ups.</p>
+        <div class="grid" role="list">
+          <div class="item" role="listitem">
+            <div class="meta">School</div>
+            <div>Alma'arif College of Nursing Midwifery & Health Sciences</div>
+          </div>
+          <div class="item" role="listitem">
+            <div class="meta">Course</div>
+            <div>Community Health Extension Workers (CHEW)</div>
+          </div>
+          <div class="item" role="listitem">
+            <div class="meta">Expected Graduation</div>
+            <div>30 Aug 2025</div>
+          </div>
+          <div class="item" role="listitem">
+            <div class="meta">Professional Title</div>
+            <div>Rural Community Health Practitioner (RCHP)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Academic Achievements</h2>
+        <ul>
+          <li>Certificate of Merit — <em>Community Diagnosis & Household Survey</em> (2024)</li>
+          <li>Diploma — <em>CHEW Foundational Sciences</em> (Anatomy, Physiology, Pharmacology) (2024)</li>
+          <li>Dean’s List — <em>Public Health Education & Communication</em> (Top 10%) (2023)</li>
+        </ul>
+      </section>
+
+      <section id="portfolio" class="card">
+        <h2>Portfolio</h2>
+        <div class="grid">
+          <div class="item">
+            <h3>Research Projects</h3>
+            <ul>
+              <li><strong>Impact of Focused Antenatal Education on ANC Attendance</strong> — quasi-experimental study across two wards; 18% increase in completion rate. <span class="meta">Mar–Jun 2024</span></li>
+              <li><strong>Community Malaria Rapid Testing Drive</strong> — planning & data analysis of 1,200 RDTs across 6 communities; positivity 11.4%. <span class="meta">Sep–Dec 2023</span></li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Volunteer Work</h3>
+            <ul>
+              <li><strong>Health Educator</strong>, Alheri Foundation — market-day BP & diabetes screening. <span class="meta">2023–2024</span></li>
+              <li><strong>Immunization Support</strong>, PHC Kofar Fada — cold-chain support & caregiver reminders. <span class="meta">2024</span></li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Certifications</h3>
+            <ul>
+              <li>Basic Life Support (BLS), American Heart Association — <span class="meta">Valid to 2026</span></li>
+              <li>First Aid & CPR — <span class="meta">2024</span></li>
+              <li>Infection Prevention & Control (IPC) — <span class="meta">2024</span></li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Practical Experience</h3>
+            <ul>
+              <li><strong>Clinical Rotation:</strong> ANC, PNC, EPI, and Family Planning units — 12 weeks consolidated practice. <span class="meta">2024–2025</span></li>
+              <li><strong>Community Posting:</strong> Household visits, growth monitoring, and surveillance reporting. <span class="meta">2024</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Contact</h2>
+        <div class="grid">
+          <div class="item">
+            <div class="meta">Email</div>
+            <a href="mailto:fatima.sani.ahmad@example.com">fatima.sani.ahmad@example.com</a>
+          </div>
+          <div class="item">
+            <div class="meta">WhatsApp</div>
+            <a href="https://wa.me/2349131635788" target="_blank" rel="noopener">+234 913 163 5788</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        © <span id="y"></span> Fatima Sani Ahmad — Portfolio
+      </div>
+    </main>
+  </div>
+
+<script>
+  // Set current year
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
